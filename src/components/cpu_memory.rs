@@ -274,7 +274,8 @@ fn process_table_component(processes: ProcessesData, num_cpus: usize, top_comman
         .map(|part| utils::substitute_env_vars(part))
         .collect();
       let (binary, args) = top_command.split_at(1);
-      Command::new(&binary[0]).args(args).status().unwrap();
+      #[allow(clippy::zombie_processes)]
+      Command::new(&binary[0]).args(args).spawn().unwrap();
     })
     .children(vec![
       process_table_row("Command", "PID", "CPU%", "MEM", *header_color, TextAlign::Right, widths),
@@ -364,7 +365,7 @@ pub fn cpu_memory_component() -> Rect {
         "CPU".into_element(),
         rect()
           .cursor(CursorIcon::Copy)
-          .child(value_label(cpu_model.clone()).on_mouse_down(move |_| Clipboard::set(cpu_model.clone()).unwrap()))
+          .child(value_label(cpu_model.clone()).on_mouse_down(move |_| _ = Clipboard::set_text(cpu_model.clone())))
           .into_element(),
         right_value_label(*value_color, format!("{}°C", cpu_data.read().temperature)).into_element(),
       ])

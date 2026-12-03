@@ -164,7 +164,7 @@ pub fn network_component() -> Element {
               .cursor(CursorIcon::Copy)
               .child(
                 right_value_label(*styles.value_color, public_ip_str.read().clone())
-                  .on_mouse_down(move |_| Clipboard::set(public_ip_str.read().clone()).unwrap()),
+                  .on_mouse_down(move |_| _ = Clipboard::set_text(public_ip_str.read().clone())),
               )
               .into_element(),
           ])
@@ -177,7 +177,7 @@ pub fn network_component() -> Element {
               .child(
                 right_value_label(*styles.value_color, local_ips_str.read().clone()).on_mouse_down(move |_| {
                   let local_ips = &data.read().local_ips;
-                  Clipboard::set(local_ips.iter().map(|ip| ip.to_string()).join("\n").to_string()).unwrap();
+                  _ = Clipboard::set_text(local_ips.iter().map(|ip| ip.to_string()).join("\n").to_string());
                 }),
               )
               .into_element(),

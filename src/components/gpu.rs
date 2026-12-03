@@ -91,7 +91,7 @@ impl Component for GpuComponent {
           .cursor(CursorIcon::Copy)
           .child(
             color_label(*styles.name_color, model.clone())
-              .on_mouse_down(move |_| Clipboard::set(model.clone()).unwrap()),
+              .on_mouse_down(move |_| _ = Clipboard::set_text(model.clone())),
           )
           .into_element(),
         right_value_label(

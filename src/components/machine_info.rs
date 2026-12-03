@@ -28,7 +28,7 @@ pub fn machine_info_component() -> Rect {
       .cursor(CursorIcon::Copy)
       .child(
         color_label(*styles.kernel_version_color, kernel_version.clone())
-          .on_pointer_press(move |_| Clipboard::set(kernel_version.clone()).unwrap()),
+          .on_pointer_press(move |_| _ = Clipboard::set_text(kernel_version.clone())),
       )
       .into_element(),
     color_label(*styles.architecture_color, uname_info.machine).into_element(),

@@ -1,10 +1,10 @@
 use std::sync::Arc;
 
 use freya::prelude::*;
+use freya::winit::window::WindowLevel;
 use nvml_wrapper::Nvml;
 use styles_config::{GlobalStyles, StylesConfig};
 use velcro::vec;
-use winit::window::WindowLevel;
 
 use components::{
   GpuComponent, cpu_memory_component, disk_component, machine_info_component, network_component, weather_component,

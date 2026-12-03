@@ -95,7 +95,7 @@ impl<const N: usize> From<Graph<N>> for Element {
     Element::Element {
       key: DiffKey::None,
       element: Rc::new(value),
-      elements: Vec::new(),
+      elements: vec![].into(),
     }
   }
 }
