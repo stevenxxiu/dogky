@@ -222,19 +222,15 @@ fn process_table_row(
   widths: [f32; 3],
 ) -> Rect {
   let value_label = |width: f32, text: &str| label().width(Size::px(width)).text_align(align).text(text.to_string());
-  rect()
-    .direction(Direction::Horizontal)
-    .content(Content::Flex)
-    .color(color)
-    .children([
-      label()
-        .width(Size::flex(1.))
-        .text_overflow(TextOverflow::Ellipsis)
-        .text(cmd.to_string()),
-      value_label(widths[0], pid),
-      value_label(widths[1], cpu),
-      value_label(widths[2], memory),
-    ])
+  rect().horizontal().content(Content::Flex).color(color).children([
+    label()
+      .width(Size::flex(1.))
+      .text_overflow(TextOverflow::Ellipsis)
+      .text(cmd.to_string()),
+    value_label(widths[0], pid),
+    value_label(widths[1], cpu),
+    value_label(widths[2], memory),
+  ])
 }
 
 fn process_table_component(processes: ProcessesData, num_cpus: usize, top_command: SerdeCommand) -> Rect {
@@ -393,7 +389,7 @@ pub fn cpu_memory_component() -> Rect {
     cpu_bars_component(cpu_performant_range, &cpu_data.read().core_usage).into_element(),
     rect()
       .width(Size::percent(100.))
-      .direction(Direction::Horizontal)
+      .horizontal()
       .main_align(Alignment::SpaceBetween)
       .children([
         "Memory".into_element(),
@@ -407,7 +403,7 @@ pub fn cpu_memory_component() -> Rect {
       .into_element(),
     rect()
       .width(Size::percent(100.))
-      .direction(Direction::Horizontal)
+      .horizontal()
       .children([
         "Swap".into_element(),
         right_value_label(*value_color, format_used(memory_data.read().swap_usage, swap_total)).into_element(),

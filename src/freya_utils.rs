@@ -14,7 +14,7 @@ impl HorizontalCont {
   pub fn children(&self, children: impl IntoIterator<Item = impl IntoElement>) -> Rect {
     rect()
       .width(Size::percent(100.))
-      .direction(Direction::Horizontal)
+      .horizontal()
       .spacing(self.h_gap)
       .children(children)
   }
@@ -81,7 +81,7 @@ where
     }
     rect()
       .width(Size::flex(1.))
-      .direction(Direction::Horizontal)
+      .horizontal()
       .children([left_label, right_value_label(value_color, value)])
   }
 }

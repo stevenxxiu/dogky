@@ -16,7 +16,7 @@ pub fn machine_info_component() -> Rect {
 
   center_cont.children([
     rect()
-      .direction(Direction::Horizontal)
+      .horizontal()
       .children([
         color_label(*styles.user_color, whoami::username().unwrap()),
         color_label(*styles.at_color, "@"),
