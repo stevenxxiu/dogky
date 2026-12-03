@@ -83,7 +83,7 @@ pub fn disk_component() -> Rect {
   let model = get_disk_model(&config.device_path).unwrap();
 
   let file_system_name = disk.file_system().to_str().unwrap();
-  let file_system_name = format!("{} ({})", &config.name, &file_system_name);
+  let file_system_name = format!("{} ({})", config.name, file_system_name);
 
   let total_space = disk.total_space();
 
